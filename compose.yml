@@ -110,7 +110,7 @@ services:
          - app-network
 
     vue-dev:
-        image: node:22-bookworm
+        image: node:26-trixie
         profiles: ["dev"]
         volumes:
             - ./vue-app:/usr/src/app
@@ -126,7 +126,7 @@ services:
          - app-network
 
     vue-build:
-        image: node:22-bookworm
+        image: node:26-trixie
         profiles: ["build"]
         volumes:
             - ./vue-app:/usr/src/app

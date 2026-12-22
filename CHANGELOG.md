@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.4.2] - 2026-12-22
+
+### Security
+
+  - Upgrade dependencies - Fix a vulnerability in Vite dev server
+
 ## [1.4.1] - 2026-12-15
 
 ### Security

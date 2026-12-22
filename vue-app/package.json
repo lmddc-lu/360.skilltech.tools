@@ -11,12 +11,12 @@
   "dependencies": {
     "cytoscape-klay": "^3.1.4",
     "v-onboarding": "^2.8.2",
-    "vue": "^3.4.21",
-    "vue-router": "^4.3.0"
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.6"
   },
   "devDependencies": {
-    "@vitejs/plugin-basic-ssl": "^1.1.0",
-    "@vitejs/plugin-vue": "^5.0.4",
-    "vite": "^5.1.6"
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "vite": "^8.4.5"
   }
 }

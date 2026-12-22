@@ -1,6 +1,6 @@
 services:
     nginx-dev:
-        image: nginx:1.31.3-alpine
+        image: nginx:1.31.8-alpine
         profiles: ["dev"]
         volumes:
          - ./www/data:/usr/share/nginx/html/data
@@ -19,8 +19,10 @@ services:
          - app-network
 
     nginx-prod:
-        image: nginx:1.31.3-alpine
+        image: nginx:1.31.8-alpine
         profiles: ["prod"]
+        labels:
+            wud.tag.include: '^\d+\.\d+\.\d+-alpine$'
         volumes:
          - ./www/data:/usr/share/nginx/html/data
          - ./www/v:/usr/share/nginx/html/v
@@ -89,9 +91,12 @@ services:
 
 
     mariadb:
-        image: mariadb:12.2.2
+        image: mariadb:12.3
         profiles: ["dev", "prod"]
         restart: unless-stopped
+        labels:
+            wud.tag.include: '^12\.3(\.\d+)?$'
+            wud.watch.digest: 'true'
         volumes:
          - ./db:/var/lib/mysql
          - ./sql_dump:/sql_dump
@@ -100,6 +105,7 @@ services:
             MARIADB_USER: lmddc
             MARIADB_PASSWORD: ${MARIADB_PASSWORD:-password}
             MARIADB_DATABASE: tour
+            MARIADB_AUTO_UPGRADE: "1"
         networks:
          - app-network
 

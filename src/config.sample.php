@@ -4,6 +4,7 @@ define("OIDC_ID_PROVIDER", "https://your_provider/application/o/you_app_name/");
 define("OIDC_RESPONSE_TYPE", "code");
 define("OIDC_CLIENT_ID", "The app ID");
 define("OIDC_CLIENT_SECRET", "The app secret");
+define("OIDC_REDIRECT_HOST", "360.example.com");
 define("DB_HOST","mariadb");
 define("DB_PASSWORD","password");
 define("DB_NAME","tour");

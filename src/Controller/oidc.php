@@ -18,14 +18,14 @@ $oidc = new OpenIDConnectClient(OIDC_ID_PROVIDER,
                                 OIDC_CLIENT_ID,
                                 OIDC_CLIENT_SECRET);
 $oidc->addScope(['profile', 'email']);
-$oidc->setRedirectUrl("https://360.skilltech.tools/oidc.php");
-$oidc->setRedirectUrl(REDIRECT_PROTOCOL . '://' . $_SERVER['HTTP_HOST'] . '/oidc.php');
+$oidc->setRedirectUrl(REDIRECT_PROTOCOL . '://' . OIDC_REDIRECT_HOST . '/oidc.php');
+$oidc->setCodeChallengeMethod('S256');
 
 try {
   $oidc->authenticate();
   $userInfo = $oidc->requestUserInfo();
 } catch (Exception $e) {
-    echo 'Caught exception: ',  $e->getMessage(), "\n";
+    echo "Error during authentication\n";
 }
 
 if (isset($userInfo)){
@@ -35,7 +35,7 @@ if (isset($userInfo)){
   if ($user == null) {
     $user = $repo->create($userInfo);
   }
-
+  session_regenerate_id(true);
   $_SESSION["user"] = $user;
 } else {
   // User not connected
@@ -43,3 +43,4 @@ if (isset($userInfo)){
 }
 
 header('Location: ' . "/");
+exit();

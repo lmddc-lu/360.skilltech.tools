@@ -13,4 +13,3 @@ RUN mkdir -p /usr/share/nginx/
 RUN curl -o /usr/share/nginx/composer.phar https://getcomposer.org/download/latest-stable/composer.phar
 COPY composer.json composer.lock /usr/share/nginx/
 RUN cd /usr/share/nginx/ && php composer.phar install
-RUN rm /usr/share/nginx/composer.phar

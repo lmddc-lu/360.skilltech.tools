@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.4.3] - 2026-12-23
+
+### Security
+
+  - Upgrade PHP dependencies
+
 ## [1.4.2] - 2026-12-22
 
 ### Security
